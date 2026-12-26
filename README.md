@@ -55,12 +55,11 @@
 - **Déport GPU PC par USB :** détection automatique d'un GPU disponible sur un PC via une application compagnon lorsque le téléphone est branché, afin de déporter les calculs lourds avec accord de l'utilisateur.
 - **Stabilisation, optimisation & ouverture :** calibration thermique et performances, durcissement système, documentation complète et ouverture publique pour la **`v1.0`**.
 
-## Retours & candidatures testeurs
+## Retours & discussions
 
-Le projet est encore jeune, mais les retours et les personnes intéressées pour tester les prochaines étapes sont les bienvenus :
+Le projet est encore jeune, mais les retours et les suggestions sont les bienvenus :
 
 - **Proposer une idée ou faire un retour :** ouvre une demande dans l'onglet [**Issues**](https://github.com/WICT117/opera-o-os/issues/new/choose) (*Retour ou suggestion*).
-- **Postuler comme testeur :** utilise le formulaire [*Demande d'accès testeur*](https://github.com/WICT117/opera-o-os/issues/new/choose) (les accès aux versions privées sont accordés au cas par cas).
 - **Discuter du projet :** rejoins l'onglet [**Discussions**](https://github.com/WICT117/opera-o-os/discussions).
 - **Moteur IA associé :** [WICT117/shaula-engine](https://github.com/WICT117/shaula-engine).
 
