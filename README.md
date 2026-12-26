@@ -22,7 +22,7 @@
 ## Objectifs du projet
 
 - **Linux natif de bout en bout :** remplacer entièrement Android par un système léger, maîtrisé et autonome sur batterie comme sur secteur.
-- **Inférence IA locale sur mesure :** développer un moteur dédié (`shaula-engine`) pensé pour les contraintes d'un smartphone modeste (ARM NEON, gestion thermique et énergétique).
+- **Inférence IA locale sur mesure :** développer un moteur dédié ([`shaula-engine`](https://github.com/WICT117/shaula-engine)) pensé pour les contraintes d'un smartphone modeste (ARM NEON, gestion thermique et énergétique).
 - **Interface tactile directe :** offrir une interface fluide et réactive rendue directement sur framebuffer, sans pile graphique lourde.
 
 ## Matériel de référence & état actuel (`v0.3.2`)
@@ -38,7 +38,7 @@
 - **Double interface tactile native sur framebuffer :**
   - **Mode Dev (HUD télémétrie) :** suivi en direct CPU, RAM, stockage, températures, batterie/bypass, réseau et console système.
   - **Mode Shaula :** interface dédiée avec avatar, chat local, clavier virtuel AZERTY 4 rangées, indicateurs matériels (batterie/bypass, Wi-Fi, FPS) et bascule instantanée vers le mode Dev.
-- **Moteur `shaula-engine` (Brique 1 en place) :** écrit en C avec noyaux **ARM NEON**, sonde matérielle et profils auto-adaptatifs (cœurs, RAM, température et alimentation).
+- **Moteur [`shaula-engine`](https://github.com/WICT117/shaula-engine) :** écrit en C avec noyaux **ARM NEON**, sonde matérielle et profils auto-adaptatifs (cœurs, RAM, température et alimentation).
 
 ## Nouveautés de la `v0.3.2` (26 décembre 2026)
 
@@ -62,6 +62,7 @@ Le projet est encore jeune, mais les retours et les personnes intéressées pour
 - **Proposer une idée ou faire un retour :** ouvre une demande dans l'onglet [**Issues**](https://github.com/WICT117/opera-o-os/issues/new/choose) (*Retour ou suggestion*).
 - **Postuler comme testeur :** utilise le formulaire [*Demande d'accès testeur*](https://github.com/WICT117/opera-o-os/issues/new/choose) (les accès aux versions privées sont accordés au cas par cas).
 - **Discuter du projet :** rejoins l'onglet [**Discussions**](https://github.com/WICT117/opera-o-os/discussions).
+- **Moteur IA associé :** [WICT117/shaula-engine](https://github.com/WICT117/shaula-engine).
 
 ---
 
