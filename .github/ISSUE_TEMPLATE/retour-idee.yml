@@ -1,0 +1,24 @@
+name: Retour ou suggestion
+description: Partager une idée, une question ou un retour sur Opera-O OS
+title: "[Retour] "
+labels: ["retour"]
+body:
+  - type: dropdown
+    id: categorie
+    attributes:
+      label: Sujet
+      options:
+        - Interface (Mode Shaula / Mode Dev)
+        - Matériel & compatibilité
+        - Moteur IA (shaula-engine)
+        - Gestion batterie / thermique / réseau
+        - Autre suggestion
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Ton retour ou ta suggestion
+      description: Décris ton idée ou ta remarque aussi clairement que possible.
+    validations:
+      required: true

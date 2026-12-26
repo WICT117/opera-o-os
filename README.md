@@ -3,7 +3,19 @@
 **Distribution Linux embarquée basée sur Gentoo Linux (`aarch64`, OpenRC)**, conçue pour transformer un smartphone Android recyclé en machine autonome dédiée à une IA locale (**Shaula**), sans Android ni dépendance au cloud.
 
 > **Statut : En développement privé (`v0.3.1`)**  
-> Ce dépôt sert uniquement de page vitrine et de suivi d'avancement. Aucun code source, binaire ni image système n'est disponible au téléchargement pour le moment — les premières publications publiques arriveront à partir de la **`v1.0`**.
+> Ce dépôt sert uniquement de page vitrine, d'espace de retours et de suivi d'avancement. Aucun code source, binaire ni image système n'est disponible au téléchargement pour le moment — les premières publications publiques arriveront à partir de la **`v1.0`**.
+
+---
+
+## Aperçu (`v0.3.1`)
+
+<table>
+  <tr>
+    <td align="center"><img src="assets/splash.png" alt="Écran de démarrage Opera-O OS" width="240" /><br /><sub><b>Écran de démarrage Opera-O OS</b></sub></td>
+    <td align="center"><img src="assets/mode-shaula.png" alt="Interface tactile Mode Shaula" width="240" /><br /><sub><b>Interface tactile — Mode Shaula</b></sub></td>
+    <td align="center"><img src="assets/mode-dev.png" alt="HUD télémétrie Mode Dev" width="240" /><br /><sub><b>HUD télémétrie — Mode Dev</b></sub></td>
+  </tr>
+</table>
 
 ---
 
@@ -31,6 +43,14 @@
 - **Inférence complète dans `shaula-engine` :** chargement de modèles quantifiés (Q4/Q8), tokenizer et génération de texte 100 % locale.
 - **Déport GPU PC par USB :** détection automatique d'un GPU disponible sur un PC via une application compagnon lorsque le téléphone est branché, afin de déporter les calculs lourds avec accord de l'utilisateur.
 - **Stabilisation, optimisation & ouverture :** calibration thermique et performances, durcissement système, documentation complète et ouverture publique pour la **`v1.0`**.
+
+## Retours & candidatures testeurs
+
+Le projet est encore jeune, mais les retours et les personnes intéressées pour tester les prochaines étapes sont les bienvenus :
+
+- **Proposer une idée ou faire un retour :** ouvre une demande dans l'onglet [**Issues**](https://github.com/WICT117/opera-o-os/issues/new/choose) (*Retour ou suggestion*).
+- **Postuler comme testeur :** utilise le formulaire [*Demande d'accès testeur*](https://github.com/WICT117/opera-o-os/issues/new/choose) (les accès aux versions privées sont accordés au cas par cas).
+- **Discuter du projet :** rejoins l'onglet [**Discussions**](https://github.com/WICT117/opera-o-os/discussions).
 
 ---
 
