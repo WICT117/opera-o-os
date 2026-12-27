@@ -2,7 +2,7 @@
 
 **Distribution Linux embarquée basée sur Gentoo Linux (`aarch64`, OpenRC)**, conçue pour transformer un smartphone Android recyclé en machine autonome dédiée à une IA locale (**Shaula**), sans Android ni dépendance au cloud.
 
-> **Statut : En développement privé (`v0.3.4`)**  
+> **Statut : En développement privé (`v0.4.0`)**  
 > Ce dépôt sert uniquement de page vitrine, d'espace de retours et de suivi d'avancement. Aucun code source, binaire ni image système n'est disponible au téléchargement pour le moment — les premières publications publiques arriveront à partir de la **`v1.0`**.
 
 ---
@@ -25,7 +25,7 @@
 - **Inférence IA locale sur mesure :** développer un moteur dédié ([`shaula-engine`](https://github.com/WICT117/shaula-engine)) pensé pour les contraintes d'un smartphone modeste (ARM NEON, gestion thermique et énergétique).
 - **Interface tactile directe :** offrir une interface fluide et réactive rendue directement sur framebuffer, sans pile graphique lourde.
 
-## Matériel de référence & état actuel (`v0.3.4`)
+## Matériel de référence & état actuel (`v0.4.0`)
 
 - **Matériel cible :** Samsung Galaxy A12 (`SM-A125F`, SoC MediaTek Helio P35 / `mt6765`, 8× Cortex-A53 `aarch64`, 4 Go de RAM, 128 Go de stockage).
 - **Système, horloge & démarrage :** Gentoo Linux natif (`aarch64`, OpenRC) avec écran de démarrage personnalisé **Opera-O OS**, synchronisation horaire automatique sur le réseau local sans internet (`a12-time-sync`) et restauration RTC au démarrage.
@@ -41,25 +41,54 @@
   - **Mode Dev (HUD télémétrie) :** suivi en direct CPU, RAM, stockage, température (`TEMP`), électricité (`PORT`/`COUR`), batterie/bypass, réseau, console système, 3 boutons tactiles (`LANCER SHAULA`, `MODELE`, `ETEINDRE`) et accès direct à la page tactile **`PARAMETRES`**.
   - **Mode Shaula :** interface dédiée avec avatar, alerte thermique par icône flamme à 60 FPS, historique de chat jusqu'à 100 messages avec barre de défilement proportionnelle et scroll tactile fluide 60 Hz à inertie, clavier virtuel AZERTY 4 rangées, indicateurs matériels (batterie/bypass, Wi-Fi, FPS) et bascule instantanée vers le mode Dev.
 - **Pont GPU USB CUDA :** détection automatique d'un PC hôte équipé d'un GPU NVIDIA CUDA en USB pour activer des modèles plus lourds (`8B GPU` et `12B GPU`) depuis le bouton `MODELE`, avec repli automatique en local en moins de 4 s au débranchement.
+- **Contrôles de charge batterie :** plafond de charge (`ARRET` / `80%` / `70%`) et charge lente (`ARRET` / `ACTIF`), réglables depuis la page `PARAMETRES`.
+- **Bac à sable Debian 12 isolé (10 Go) :** espace dédié à Shaula, sans réseau et non-root, avec **Mode Exploration** autonome et vue tactile `BAC A SABLE` (`JOURNAL` / `FICHIERS`).
+- **Jeux tactiles avec Shaula :** bouton `JEUX` sur l'écran Chat, page `JEUX AVEC SHAULA`, **Morpion** et **Échecs** jouables contre Shaula.
 - **Moteur IA associé :** [`shaula-engine`](https://github.com/WICT117/shaula-engine).
 
-## Nouveautés de la `v0.3.4` (27 décembre 2026)
+## Nouveautés de la `v0.4.0` (27 décembre 2026)
 
-- **Page Paramètres tactile (`a12-settings`) :**
-  - Nouveau bouton **`PARAMETRES`** sur le HUD Dev (remplace `DISCRET`), donnant accès à une page de réglages tactiles dédiée avec optimisations de fluidité.
-  - Coupure Wi-Fi manuelle intégrée, affichée **`ARRET (MAN)`** sur le HUD.
-- **Heure LAN automatique & RTC :**
-  - Synchronisation horaire locale sans internet (`a12-time-sync` via le réseau local) et restauration automatique de l'horloge au démarrage (`/etc/local.d/20-a12-rtc-restore.start`).
-- **Suivi thermique CPU (`mtktscpu`) :**
-  - Indicateur **`TEMP XXC`** en direct sur le HUD Dev (vert `< 42 °C`, jaune `42–49 °C`, rouge `≥ 50 °C`).
-  - Icône flamme semi-transparente clignotante par-dessus la constellation Scorpii dans l'UI Shaula au-dessus de **`50 °C`** (hystérésis **`48 °C`**, 60 FPS conservés).
-  - Benchmark 8 cœurs NEON validé à **`63,5 °C` max** sans throttling.
-- **Override Wi-Fi `ARRET (OV)` affiné :**
-  - Le mode `LPM` reste toujours déconnecté du Wi-Fi (sécurité/dépannage).
-  - En mode `NML`, le Wi-Fi reste actif sur batterie ou chargeur simple/powerbank et ne passe en **`ARRET (OV)`** que lorsqu'un PC ou un lien USB data (`rndis0`/`usb0`) est branché.
-- **Bandeau électricité & calibration CPU `0–100 %` :**
-  - Nouvelle ligne **`PORT ~W / COUR / CHG|AUT|PLEINE|BYPASS`** sur le HUD Dev, fonctionnelle en charge comme en bypass batterie.
-  - Puissance port estimée par conservation de puissance du convertisseur buck (`U_bat × (I_bat + I_sys) / 0,88`) et table matérielle calibrée sur **101 points** (`/etc/a12-cpu-power-table.json`, mesurée en décharge réelle via `batt_slate_mode = 1` : `0 % → 100 mA / 0,41 W`, `25 % → 157 mA`, `50 % → 345 mA`, `100 % → 552 mA / 2,17 W`).
+- **Contrôles de charge batterie (Paramètres) :**
+  - Deux options tactiles distinctes et persistantes (`a12-charge-ctl` + service OpenRC `a12-charge`).
+  - **`PLAFOND CHARGE : ARRET / 80% / 70%`** : limite la charge via `batt_full_capacity` avec une hystérésis de **5 %** ; le bypass batterie manuel reste prioritaire.
+  - **`CHARGE LENTE : ARRET / ACTIF`** : réduit le courant de charge d'environ **`1 110 mA`** à environ **`590 mA`** (`siop_level=20`), sans couper le lien USB `rndis0`.
+- **Bac à sable Debian 12 isolé (10 Go) & Mode Exploration :**
+  - Image disque virtuelle `ext4` *sparse* de **10 Go** (`/var/lib/shaula-sandbox/disk.img`) avec **Debian 12 ARM64** (`bash`, `python3` 3.11), montée en `overlayfs` pour une remise à zéro instantanée (`a12-sandbox reset`).
+  - Isolation complète : utilisateur non-root `shaula`, namespaces `unshare` (`pid`/`uts`/`net`/`mnt`, sans réseau), cgroups v2 (**384 Mio** de RAM, **80 %** d'un cœur CPU), `ulimit` et timeout de **12 s** par commande.
+  - **Mode Exploration** (`EXPLORATION : ARRET / ACTIF`, service OpenRC `a12-explore`) : Shaula explore son bac à sable de manière autonome toutes les **10 à 15 min**, quand l'écran est actif et que le moteur est libre, et consigne ses essais dans `journal.txt`.
+  - **Interface tactile `BAC A SABLE`** accessible depuis Paramètres (`OUVRIR BAC A SABLE`) : onglets `JOURNAL` et `FICHIERS` (lecture d'un fichier au toucher), boutons `ACTUALISER`, `TOUR` (tour d'exploration lancé en arrière-plan) et `RESET` (double appui de confirmation).
+- **Jeux tactiles avec Shaula (`JEUX`) :**
+  - Nouveau bouton vert **`JEUX`** entre `DEV` et `ETEINDRE` sur l'écran Chat, ouvrant la page **`JEUX AVEC SHAULA`** (6 emplacements : Morpion, Puissance 4, Pierre Feuille Ciseaux, Devine le Nombre, Bataille Navale, Échecs).
+  - **Morpion** jouable : niveaux `FACILE` / `NORMAL` / `IMBATTABLE` (minimax vérifié sans aucune défaite), compteur de score `TOI | NUL | SHAULA` avec `RAZ SCORE`, `REJOUER` et petites réactions de Shaula.
+  - **Échecs complets** jouables : niveaux `FACILE` / `NORMAL` / `FORT`, joueur avec les Blancs contre Shaula avec les Noirs, règles complètes (roque, prise en passant, promotion, échec et mat, pat) vérifiées par `perft` (profondeurs 1 à 4) et la position Kiwipete, 12 pièces dessinées, réflexion de Shaula en arrière-plan, `ANNULER` / `REJOUER` et réactions de Shaula.
+- **Messages spontanés & délai d'attente étendu (120 s) :**
+  - Shaula peut envoyer d'elle-même un petit message après un délai aléatoire de **5 à 30 min** d'inactivité (au maximum **2** relances sans réponse).
+  - Délai d'attente d'une réponse côté interface porté à **`120 s`**, en cohérence avec le moteur [`shaula-engine`](https://github.com/WICT117/shaula-engine).
+- **Easter egg `drm_panic` bleu amélioré :**
+  - Déclenché par 15 appuis rapides sur `DISCRET` : faux écran bleu « KERNEL PANIC! » façon `drm_panic`, avec détection dynamique du modèle (`SM-A125F / mt6765`) et Tux en ASCII art.
+  - Après **10 s**, lecture complète de *Bad Apple!!* dans le carré du QR code, son routé sur le haut-parleur d'écouteur supérieur (`tinyalsa` + `a12-audio-route`) et vibrations synchronisées sur les basses (**28–55 ms**).
+  - Sortie à tout moment par **3 appuis rapides sur Volume -**.
+
+<table>
+  <tr>
+    <td align="center"><img src="assets/v0.4.0/parametres.png" alt="Paramètres v0.4.0" width="200" /><br /><sub><b>Paramètres — charge & bac à sable</b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/bac-a-sable-journal.png" alt="Bac à sable — journal" width="200" /><br /><sub><b>Bac à sable — <code>JOURNAL</code></b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/bac-a-sable-fichiers.png" alt="Bac à sable — fichiers" width="200" /><br /><sub><b>Bac à sable — <code>FICHIERS</code></b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/mode-shaula.png" alt="Chat Shaula avec bouton JEUX" width="200" /><br /><sub><b>Chat Shaula — bouton <code>JEUX</code></b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/v0.4.0/jeux.png" alt="Page Jeux avec Shaula" width="200" /><br /><sub><b>Page <code>JEUX AVEC SHAULA</code></b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/morpion.png" alt="Morpion contre Shaula" width="200" /><br /><sub><b>Morpion contre Shaula</b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/echecs-debut.png" alt="Échecs — début de partie" width="200" /><br /><sub><b>Échecs — début de partie</b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/echecs-selection.png" alt="Échecs — coups légaux" width="200" /><br /><sub><b>Échecs — coups légaux</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/v0.4.0/echecs-milieu.png" alt="Échecs — milieu de partie" width="200" /><br /><sub><b>Échecs — milieu de partie</b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/echecs-mat.png" alt="Échecs — échec et mat" width="200" /><br /><sub><b>Échecs — échec et mat</b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/easter-egg-panic.png" alt="Easter egg faux Kernel Panic" width="200" /><br /><sub><b>Easter egg — faux <code>drm_panic</code></b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/easter-egg-bad-apple.png" alt="Easter egg Bad Apple dans le QR code" width="200" /><br /><sub><b>Easter egg — <i>Bad Apple!!</i> dans le QR code</b></sub></td>
+  </tr>
+</table>
 
 > Consulter l'historique complet et les captures archivées de toutes les versions : [**CHANGELOG.md**](CHANGELOG.md)
 

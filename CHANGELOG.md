@@ -4,6 +4,52 @@ Toutes les étapes publiques de la vitrine **Opera-O OS** sont conservées ici (
 
 ---
 
+## `v0.4.0` — 27 décembre 2026
+
+- **Contrôles de charge batterie (Paramètres) :**
+  - Deux options tactiles distinctes et persistantes (`a12-charge-ctl` + service OpenRC `a12-charge`).
+  - **`PLAFOND CHARGE : ARRET / 80% / 70%`** : limite la charge via `batt_full_capacity` avec une hystérésis de **5 %** ; le bypass batterie manuel reste prioritaire.
+  - **`CHARGE LENTE : ARRET / ACTIF`** : réduit le courant de charge d'environ **`1 110 mA`** à environ **`590 mA`** (`siop_level=20`), sans couper le lien USB `rndis0`.
+- **Bac à sable Debian 12 isolé (10 Go) & Mode Exploration :**
+  - Image disque virtuelle `ext4` *sparse* de **10 Go** (`/var/lib/shaula-sandbox/disk.img`) avec **Debian 12 ARM64** (`bash`, `python3` 3.11), montée en `overlayfs` pour une remise à zéro instantanée (`a12-sandbox reset`).
+  - Isolation complète : utilisateur non-root `shaula`, namespaces `unshare` (`pid`/`uts`/`net`/`mnt`, sans réseau), cgroups v2 (**384 Mio** de RAM, **80 %** d'un cœur CPU), `ulimit` et timeout de **12 s** par commande.
+  - **Mode Exploration** (`EXPLORATION : ARRET / ACTIF`, service OpenRC `a12-explore`) : Shaula explore son bac à sable de manière autonome toutes les **10 à 15 min**, quand l'écran est actif et que le moteur est libre, et consigne ses essais dans `journal.txt`.
+  - **Interface tactile `BAC A SABLE`** accessible depuis Paramètres (`OUVRIR BAC A SABLE`) : onglets `JOURNAL` et `FICHIERS` (lecture d'un fichier au toucher), boutons `ACTUALISER`, `TOUR` (tour d'exploration lancé en arrière-plan) et `RESET` (double appui de confirmation).
+- **Jeux tactiles avec Shaula (`JEUX`) :**
+  - Nouveau bouton vert **`JEUX`** entre `DEV` et `ETEINDRE` sur l'écran Chat, ouvrant la page **`JEUX AVEC SHAULA`** (6 emplacements : Morpion, Puissance 4, Pierre Feuille Ciseaux, Devine le Nombre, Bataille Navale, Échecs).
+  - **Morpion** jouable : niveaux `FACILE` / `NORMAL` / `IMBATTABLE` (minimax vérifié sans aucune défaite), compteur de score `TOI | NUL | SHAULA` avec `RAZ SCORE`, `REJOUER` et petites réactions de Shaula.
+  - **Échecs complets** jouables : niveaux `FACILE` / `NORMAL` / `FORT`, joueur avec les Blancs contre Shaula avec les Noirs, règles complètes (roque, prise en passant, promotion, échec et mat, pat) vérifiées par `perft` (profondeurs 1 à 4) et la position Kiwipete, 12 pièces dessinées, réflexion de Shaula en arrière-plan, `ANNULER` / `REJOUER` et réactions de Shaula.
+- **Messages spontanés & délai d'attente étendu (120 s) :**
+  - Shaula peut envoyer d'elle-même un petit message après un délai aléatoire de **5 à 30 min** d'inactivité (au maximum **2** relances sans réponse).
+  - Délai d'attente d'une réponse côté interface porté à **`120 s`**, en cohérence avec le moteur [`shaula-engine`](https://github.com/WICT117/shaula-engine).
+- **Easter egg `drm_panic` bleu amélioré :**
+  - Déclenché par 15 appuis rapides sur `DISCRET` : faux écran bleu « KERNEL PANIC! » façon `drm_panic`, avec détection dynamique du modèle (`SM-A125F / mt6765`) et Tux en ASCII art.
+  - Après **10 s**, lecture complète de *Bad Apple!!* dans le carré du QR code, son routé sur le haut-parleur d'écouteur supérieur (`tinyalsa` + `a12-audio-route`) et vibrations synchronisées sur les basses (**28–55 ms**).
+  - Sortie à tout moment par **3 appuis rapides sur Volume -**.
+
+<table>
+  <tr>
+    <td align="center"><img src="assets/v0.4.0/parametres.png" alt="Paramètres v0.4.0" width="200" /><br /><sub><b>Paramètres — charge & bac à sable</b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/bac-a-sable-journal.png" alt="Bac à sable — journal" width="200" /><br /><sub><b>Bac à sable — <code>JOURNAL</code></b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/bac-a-sable-fichiers.png" alt="Bac à sable — fichiers" width="200" /><br /><sub><b>Bac à sable — <code>FICHIERS</code></b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/mode-shaula.png" alt="Chat Shaula avec bouton JEUX" width="200" /><br /><sub><b>Chat Shaula — bouton <code>JEUX</code></b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/v0.4.0/jeux.png" alt="Page Jeux avec Shaula" width="200" /><br /><sub><b>Page <code>JEUX AVEC SHAULA</code></b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/morpion.png" alt="Morpion contre Shaula" width="200" /><br /><sub><b>Morpion contre Shaula</b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/echecs-debut.png" alt="Échecs — début de partie" width="200" /><br /><sub><b>Échecs — début de partie</b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/echecs-selection.png" alt="Échecs — coups légaux" width="200" /><br /><sub><b>Échecs — coups légaux</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/v0.4.0/echecs-milieu.png" alt="Échecs — milieu de partie" width="200" /><br /><sub><b>Échecs — milieu de partie</b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/echecs-mat.png" alt="Échecs — échec et mat" width="200" /><br /><sub><b>Échecs — échec et mat</b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/easter-egg-panic.png" alt="Easter egg faux Kernel Panic" width="200" /><br /><sub><b>Easter egg — faux <code>drm_panic</code></b></sub></td>
+    <td align="center"><img src="assets/v0.4.0/easter-egg-bad-apple.png" alt="Easter egg Bad Apple dans le QR code" width="200" /><br /><sub><b>Easter egg — <i>Bad Apple!!</i> dans le QR code</b></sub></td>
+  </tr>
+</table>
+
+---
+
 ## `v0.3.4` — 27 décembre 2026
 
 - **Page Paramètres tactile (`a12-settings`) :**
