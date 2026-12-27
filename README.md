@@ -61,6 +61,8 @@
   - Nouvelle ligne **`PORT ~W / COUR / CHG|AUT|PLEINE|BYPASS`** sur le HUD Dev, fonctionnelle en charge comme en bypass batterie.
   - Puissance port estimée par conservation de puissance du convertisseur buck (`U_bat × (I_bat + I_sys) / 0,88`) et table matérielle calibrée sur **101 points** (`/etc/a12-cpu-power-table.json`, mesurée en décharge réelle via `batt_slate_mode = 1` : `0 % → 100 mA / 0,41 W`, `25 % → 157 mA`, `50 % → 345 mA`, `100 % → 552 mA / 2,17 W`).
 
+> Consulter l'historique complet et les captures archivées de toutes les versions : [**CHANGELOG.md**](CHANGELOG.md)
+
 ## Feuille de route jusqu'à la `v1.0`
 
 - **Optimisation continue :** calibration thermique et performances, amélioration de l'ergonomie tactile et de la gestion énergétique.
