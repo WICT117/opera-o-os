@@ -4,6 +4,33 @@ Toutes les étapes publiques de la vitrine **Opera-O OS** sont conservées ici (
 
 ---
 
+## `v0.4.5` — 28 décembre 2026
+
+- **Interface multilingue (6 langues) :**
+  - Français, Anglais, Espagnol, Allemand, Italien et Russe, sélectionnables via le nouveau bouton **`LANGUE`** dans Paramètres, avec changement à chaud sans redémarrage.
+  - **+86 glyphes × 9 polices** (cyrillique complet et accents européens) et claviers tactiles adaptés à chaque langue (`AZERTY`, `QWERTY`, `QWERTY+Ñ`, `QWERTZ`, `ЙЦУКЕН`).
+  - Adaptation automatique de la langue de Shaula et de ses messages spontanés.
+- **Échecs Stockfish 19 ARM64 & 4 adversaires illustrés :**
+  - Moteur officiel **Stockfish 19 ARM64** intégré.
+  - Nouvel écran **`ÉCHECS : ADVERSAIRE`** avec 4 portraits fanart peints à la main et des personnalités qui laissent deviner la difficulté : **Hana** — *Douceur innocente*, **Rei** — *Lucidité glaciale*, **Aurelia** — *Orgueil royal*, **Echidna** — *Avarice absolue*.
+  - Badge de l'adversaire affiché en partie ; noms et traits de caractère traduits dans les 6 langues.
+- **Mode Éco & Éco extrême dynamique (sur batterie) :**
+  - Sur batterie, le bouton `BYPASS` de Paramètres bascule automatiquement en **`ÉCO` | `ÉCO EXTRÊME`** et redevient `BYPASS` au branchement, avec restauration automatique via le service `a12-eco`.
+  - **Éco :** baisse de luminosité de **`-30 %`** par rapport au réglage actuel de l'utilisateur (plancher descendu à **`1 %`**, au curseur comme en Éco) et plafonnement des 8 cœurs aux paliers les plus proches entre clusters (**`1 484` / `1 491 MHz`** via MediaTek PPM).
+  - **Éco extrême** (activable uniquement depuis Paramètres) : coupure des 4 gros cœurs **`cpu0–3`**, `cpu4–7` plafonnés à **`948 MHz`**, **mode 1 seul cœur (`cpu4`) pendant la veille écran** (passage en 58 ms, réveil en 20 ms), GPU verrouillé à **`400 MHz`**, coupure automatique du Wi-Fi (`WIFI: ARRET (ECO)`), veille ramenée temporairement à 60 s, HUD DEV ralenti à 1 rafraîchissement toutes les 4 s et pause des messages spontanés de Shaula.
+  - **Indicateurs & raccourci :** badge `ECO` / `ECO+` à côté de la batterie sur l'écran DEV, et petite feuille dans l'icône de pile du Chat, cliquable sur batterie pour basculer Normal ↔ Éco (sans jamais activer l'Éco extrême).
+
+<table>
+  <tr>
+    <td align="center"><img src="assets/v0.4.5/chess-opponents.png" alt="Échecs — sélection de l'adversaire" width="200" /><br /><sub><b>Échecs — <code>ÉCHECS : ADVERSAIRE</code></b></sub></td>
+    <td align="center"><img src="assets/v0.4.5/settings-eco.png" alt="Paramètres — Éco et Éco extrême" width="200" /><br /><sub><b>Paramètres — <code>ÉCO</code> | <code>ÉCO EXTRÊME</code></b></sub></td>
+    <td align="center"><img src="assets/v0.4.5/chat-eco-leaf.png" alt="Chat Shaula — pile avec feuille Éco" width="200" /><br /><sub><b>Chat Shaula — feuille Éco dans la pile</b></sub></td>
+    <td align="center"><img src="assets/v0.4.5/dev-eco-badge.png" alt="Mode Dev — badge ECO" width="200" /><br /><sub><b>Mode Dev — badge <code>ECO</code></b></sub></td>
+  </tr>
+</table>
+
+---
+
 ## `v0.4.0` — 27 décembre 2026
 
 - **Contrôles de charge batterie (Paramètres) :**

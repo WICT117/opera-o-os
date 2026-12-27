@@ -2,7 +2,7 @@
 
 **Distribution Linux embarquée basée sur Gentoo Linux (`aarch64`, OpenRC)**, conçue pour transformer un smartphone Android recyclé en machine autonome dédiée à une IA locale (**Shaula**), sans Android ni dépendance au cloud.
 
-> **Statut : En développement privé (`v0.4.0`)**  
+> **Statut : En développement privé (`v0.4.5`)**  
 > Ce dépôt sert uniquement de page vitrine, d'espace de retours et de suivi d'avancement. Aucun code source, binaire ni image système n'est disponible au téléchargement pour le moment — les premières publications publiques arriveront à partir de la **`v1.0`**.
 
 ---
@@ -25,7 +25,7 @@
 - **Inférence IA locale sur mesure :** développer un moteur dédié ([`shaula-engine`](https://github.com/WICT117/shaula-engine)) pensé pour les contraintes d'un smartphone modeste (ARM NEON, gestion thermique et énergétique).
 - **Interface tactile directe :** offrir une interface fluide et réactive rendue directement sur framebuffer, sans pile graphique lourde.
 
-## Matériel de référence & état actuel (`v0.4.0`)
+## Matériel de référence & état actuel (`v0.4.5`)
 
 - **Matériel cible :** Samsung Galaxy A12 (`SM-A125F`, SoC MediaTek Helio P35 / `mt6765`, 8× Cortex-A53 `aarch64`, 4 Go de RAM, 128 Go de stockage).
 - **Système, horloge & démarrage :** Gentoo Linux natif (`aarch64`, OpenRC) avec écran de démarrage personnalisé **Opera-O OS**, synchronisation horaire automatique sur le réseau local sans internet (`a12-time-sync`) et restauration RTC au démarrage.
@@ -43,50 +43,33 @@
 - **Pont GPU USB CUDA :** détection automatique d'un PC hôte équipé d'un GPU NVIDIA CUDA en USB pour activer des modèles plus lourds (`8B GPU` et `12B GPU`) depuis le bouton `MODELE`, avec repli automatique en local en moins de 4 s au débranchement.
 - **Contrôles de charge batterie :** plafond de charge (`ARRET` / `80%` / `70%`) et charge lente (`ARRET` / `ACTIF`), réglables depuis la page `PARAMETRES`.
 - **Bac à sable Debian 12 isolé (10 Go) :** espace dédié à Shaula, sans réseau et non-root, avec **Mode Exploration** autonome et vue tactile `BAC A SABLE` (`JOURNAL` / `FICHIERS`).
-- **Jeux tactiles avec Shaula :** bouton `JEUX` sur l'écran Chat, page `JEUX AVEC SHAULA`, **Morpion** et **Échecs** jouables contre Shaula.
+- **Jeux tactiles avec Shaula :** bouton `JEUX` sur l'écran Chat, page `JEUX AVEC SHAULA`, **Morpion** et **Échecs** jouables contre Shaula ; aux Échecs, moteur **Stockfish 19 ARM64** et 4 adversaires illustrés (**Hana**, **Rei**, **Aurelia**, **Echidna**).
+- **Interface multilingue (6 langues) :** Français, Anglais, Espagnol, Allemand, Italien et Russe via le bouton `LANGUE` de Paramètres, avec claviers tactiles adaptés.
+- **Modes Éco & Éco extrême :** sur batterie, le bouton `BYPASS` devient **`ÉCO` | `ÉCO EXTRÊME`** (luminosité, plafonnement CPU, et en Éco extrême cœurs coupés, GPU au minimum et Wi-Fi coupé), avec indicateurs sur les écrans DEV et Chat.
 - **Moteur IA associé :** [`shaula-engine`](https://github.com/WICT117/shaula-engine).
 
-## Nouveautés de la `v0.4.0` (27 décembre 2026)
+## Nouveautés de la `v0.4.5` (28 décembre 2026)
 
-- **Contrôles de charge batterie (Paramètres) :**
-  - Deux options tactiles distinctes et persistantes (`a12-charge-ctl` + service OpenRC `a12-charge`).
-  - **`PLAFOND CHARGE : ARRET / 80% / 70%`** : limite la charge via `batt_full_capacity` avec une hystérésis de **5 %** ; le bypass batterie manuel reste prioritaire.
-  - **`CHARGE LENTE : ARRET / ACTIF`** : réduit le courant de charge d'environ **`1 110 mA`** à environ **`590 mA`** (`siop_level=20`), sans couper le lien USB `rndis0`.
-- **Bac à sable Debian 12 isolé (10 Go) & Mode Exploration :**
-  - Image disque virtuelle `ext4` *sparse* de **10 Go** (`/var/lib/shaula-sandbox/disk.img`) avec **Debian 12 ARM64** (`bash`, `python3` 3.11), montée en `overlayfs` pour une remise à zéro instantanée (`a12-sandbox reset`).
-  - Isolation complète : utilisateur non-root `shaula`, namespaces `unshare` (`pid`/`uts`/`net`/`mnt`, sans réseau), cgroups v2 (**384 Mio** de RAM, **80 %** d'un cœur CPU), `ulimit` et timeout de **12 s** par commande.
-  - **Mode Exploration** (`EXPLORATION : ARRET / ACTIF`, service OpenRC `a12-explore`) : Shaula explore son bac à sable de manière autonome toutes les **10 à 15 min**, quand l'écran est actif et que le moteur est libre, et consigne ses essais dans `journal.txt`.
-  - **Interface tactile `BAC A SABLE`** accessible depuis Paramètres (`OUVRIR BAC A SABLE`) : onglets `JOURNAL` et `FICHIERS` (lecture d'un fichier au toucher), boutons `ACTUALISER`, `TOUR` (tour d'exploration lancé en arrière-plan) et `RESET` (double appui de confirmation).
-- **Jeux tactiles avec Shaula (`JEUX`) :**
-  - Nouveau bouton vert **`JEUX`** entre `DEV` et `ETEINDRE` sur l'écran Chat, ouvrant la page **`JEUX AVEC SHAULA`** (6 emplacements : Morpion, Puissance 4, Pierre Feuille Ciseaux, Devine le Nombre, Bataille Navale, Échecs).
-  - **Morpion** jouable : niveaux `FACILE` / `NORMAL` / `IMBATTABLE` (minimax vérifié sans aucune défaite), compteur de score `TOI | NUL | SHAULA` avec `RAZ SCORE`, `REJOUER` et petites réactions de Shaula.
-  - **Échecs complets** jouables : niveaux `FACILE` / `NORMAL` / `FORT`, joueur avec les Blancs contre Shaula avec les Noirs, règles complètes (roque, prise en passant, promotion, échec et mat, pat) vérifiées par `perft` (profondeurs 1 à 4) et la position Kiwipete, 12 pièces dessinées, réflexion de Shaula en arrière-plan, `ANNULER` / `REJOUER` et réactions de Shaula.
-- **Messages spontanés & délai d'attente étendu (120 s) :**
-  - Shaula peut envoyer d'elle-même un petit message après un délai aléatoire de **5 à 30 min** d'inactivité (au maximum **2** relances sans réponse).
-  - Délai d'attente d'une réponse côté interface porté à **`120 s`**, en cohérence avec le moteur [`shaula-engine`](https://github.com/WICT117/shaula-engine).
-- **Easter egg `drm_panic` bleu amélioré :**
-  - Déclenché par 15 appuis rapides sur `DISCRET` : faux écran bleu « KERNEL PANIC! » façon `drm_panic`, avec détection dynamique du modèle (`SM-A125F / mt6765`) et Tux en ASCII art.
-  - Après **10 s**, lecture complète de *Bad Apple!!* dans le carré du QR code, son routé sur le haut-parleur d'écouteur supérieur (`tinyalsa` + `a12-audio-route`) et vibrations synchronisées sur les basses (**28–55 ms**).
-  - Sortie à tout moment par **3 appuis rapides sur Volume -**.
+- **Interface multilingue (6 langues) :**
+  - Français, Anglais, Espagnol, Allemand, Italien et Russe, sélectionnables via le nouveau bouton **`LANGUE`** dans Paramètres, avec changement à chaud sans redémarrage.
+  - **+86 glyphes × 9 polices** (cyrillique complet et accents européens) et claviers tactiles adaptés à chaque langue (`AZERTY`, `QWERTY`, `QWERTY+Ñ`, `QWERTZ`, `ЙЦУКЕН`).
+  - Adaptation automatique de la langue de Shaula et de ses messages spontanés.
+- **Échecs Stockfish 19 ARM64 & 4 adversaires illustrés :**
+  - Moteur officiel **Stockfish 19 ARM64** intégré.
+  - Nouvel écran **`ÉCHECS : ADVERSAIRE`** avec 4 portraits fanart peints à la main et des personnalités qui laissent deviner la difficulté : **Hana** — *Douceur innocente*, **Rei** — *Lucidité glaciale*, **Aurelia** — *Orgueil royal*, **Echidna** — *Avarice absolue*.
+  - Badge de l'adversaire affiché en partie ; noms et traits de caractère traduits dans les 6 langues.
+- **Mode Éco & Éco extrême dynamique (sur batterie) :**
+  - Sur batterie, le bouton `BYPASS` de Paramètres bascule automatiquement en **`ÉCO` | `ÉCO EXTRÊME`** et redevient `BYPASS` au branchement, avec restauration automatique via le service `a12-eco`.
+  - **Éco :** baisse de luminosité de **`-30 %`** par rapport au réglage actuel de l'utilisateur (plancher descendu à **`1 %`**, au curseur comme en Éco) et plafonnement des 8 cœurs aux paliers les plus proches entre clusters (**`1 484` / `1 491 MHz`** via MediaTek PPM).
+  - **Éco extrême** (activable uniquement depuis Paramètres) : coupure des 4 gros cœurs **`cpu0–3`**, `cpu4–7` plafonnés à **`948 MHz`**, **mode 1 seul cœur (`cpu4`) pendant la veille écran** (passage en 58 ms, réveil en 20 ms), GPU verrouillé à **`400 MHz`**, coupure automatique du Wi-Fi (`WIFI: ARRET (ECO)`), veille ramenée temporairement à 60 s, HUD DEV ralenti à 1 rafraîchissement toutes les 4 s et pause des messages spontanés de Shaula.
+  - **Indicateurs & raccourci :** badge `ECO` / `ECO+` à côté de la batterie sur l'écran DEV, et petite feuille dans l'icône de pile du Chat, cliquable sur batterie pour basculer Normal ↔ Éco (sans jamais activer l'Éco extrême).
 
 <table>
   <tr>
-    <td align="center"><img src="assets/v0.4.0/parametres.png" alt="Paramètres v0.4.0" width="200" /><br /><sub><b>Paramètres — charge & bac à sable</b></sub></td>
-    <td align="center"><img src="assets/v0.4.0/bac-a-sable-journal.png" alt="Bac à sable — journal" width="200" /><br /><sub><b>Bac à sable — <code>JOURNAL</code></b></sub></td>
-    <td align="center"><img src="assets/v0.4.0/bac-a-sable-fichiers.png" alt="Bac à sable — fichiers" width="200" /><br /><sub><b>Bac à sable — <code>FICHIERS</code></b></sub></td>
-    <td align="center"><img src="assets/v0.4.0/mode-shaula.png" alt="Chat Shaula avec bouton JEUX" width="200" /><br /><sub><b>Chat Shaula — bouton <code>JEUX</code></b></sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="assets/v0.4.0/jeux.png" alt="Page Jeux avec Shaula" width="200" /><br /><sub><b>Page <code>JEUX AVEC SHAULA</code></b></sub></td>
-    <td align="center"><img src="assets/v0.4.0/morpion.png" alt="Morpion contre Shaula" width="200" /><br /><sub><b>Morpion contre Shaula</b></sub></td>
-    <td align="center"><img src="assets/v0.4.0/echecs-debut.png" alt="Échecs — début de partie" width="200" /><br /><sub><b>Échecs — début de partie</b></sub></td>
-    <td align="center"><img src="assets/v0.4.0/echecs-selection.png" alt="Échecs — coups légaux" width="200" /><br /><sub><b>Échecs — coups légaux</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="assets/v0.4.0/echecs-milieu.png" alt="Échecs — milieu de partie" width="200" /><br /><sub><b>Échecs — milieu de partie</b></sub></td>
-    <td align="center"><img src="assets/v0.4.0/echecs-mat.png" alt="Échecs — échec et mat" width="200" /><br /><sub><b>Échecs — échec et mat</b></sub></td>
-    <td align="center"><img src="assets/v0.4.0/easter-egg-panic.png" alt="Easter egg faux Kernel Panic" width="200" /><br /><sub><b>Easter egg — faux <code>drm_panic</code></b></sub></td>
-    <td align="center"><img src="assets/v0.4.0/easter-egg-bad-apple.png" alt="Easter egg Bad Apple dans le QR code" width="200" /><br /><sub><b>Easter egg — <i>Bad Apple!!</i> dans le QR code</b></sub></td>
+    <td align="center"><img src="assets/v0.4.5/chess-opponents.png" alt="Échecs — sélection de l'adversaire" width="200" /><br /><sub><b>Échecs — <code>ÉCHECS : ADVERSAIRE</code></b></sub></td>
+    <td align="center"><img src="assets/v0.4.5/settings-eco.png" alt="Paramètres — Éco et Éco extrême" width="200" /><br /><sub><b>Paramètres — <code>ÉCO</code> | <code>ÉCO EXTRÊME</code></b></sub></td>
+    <td align="center"><img src="assets/v0.4.5/chat-eco-leaf.png" alt="Chat Shaula — pile avec feuille Éco" width="200" /><br /><sub><b>Chat Shaula — feuille Éco dans la pile</b></sub></td>
+    <td align="center"><img src="assets/v0.4.5/dev-eco-badge.png" alt="Mode Dev — badge ECO" width="200" /><br /><sub><b>Mode Dev — badge <code>ECO</code></b></sub></td>
   </tr>
 </table>
 
