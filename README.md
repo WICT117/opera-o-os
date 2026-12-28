@@ -2,7 +2,7 @@
 
 **Distribution Linux embarquée basée sur Gentoo Linux (`aarch64`, OpenRC)**, conçue pour transformer un smartphone Android recyclé en machine autonome dédiée à une IA locale (**Shaula**), sans Android ni dépendance au cloud.
 
-> **Statut : En développement privé (`v0.4.5`)**  
+> **Statut : En développement privé (`v0.4.6`)**  
 > Ce dépôt sert uniquement de page vitrine, d'espace de retours et de suivi d'avancement. Aucun code source, binaire ni image système n'est disponible au téléchargement pour le moment — les premières publications publiques arriveront à partir de la **`v1.0`**.
 
 ---
@@ -25,7 +25,7 @@
 - **Inférence IA locale sur mesure :** développer un moteur dédié ([`shaula-engine`](https://github.com/WICT117/shaula-engine)) pensé pour les contraintes d'un smartphone modeste (ARM NEON, gestion thermique et énergétique).
 - **Interface tactile directe :** offrir une interface fluide et réactive rendue directement sur framebuffer, sans pile graphique lourde.
 
-## Matériel de référence & état actuel (`v0.4.5`)
+## Matériel de référence & état actuel (`v0.4.6`)
 
 - **Matériel cible :** Samsung Galaxy A12 (`SM-A125F`, SoC MediaTek Helio P35 / `mt6765`, 8× Cortex-A53 `aarch64`, 4 Go de RAM, 128 Go de stockage).
 - **Système, horloge & démarrage :** Gentoo Linux natif (`aarch64`, OpenRC) avec écran de démarrage personnalisé **Opera-O OS**, synchronisation horaire automatique sur le réseau local sans internet (`a12-time-sync`) et restauration RTC au démarrage.
@@ -46,32 +46,16 @@
 - **Jeux tactiles avec Shaula :** bouton `JEUX` sur l'écran Chat, page `JEUX AVEC SHAULA`, **Morpion** et **Échecs** jouables contre Shaula ; aux Échecs, moteur **Stockfish 19 ARM64** et 4 adversaires illustrés (**Hana**, **Rei**, **Aurelia**, **Echidna**).
 - **Interface multilingue (6 langues) :** Français, Anglais, Espagnol, Allemand, Italien et Russe via le bouton `LANGUE` de Paramètres, avec claviers tactiles adaptés.
 - **Modes Éco & Éco extrême :** sur batterie, le bouton `BYPASS` devient **`ÉCO` | `ÉCO EXTRÊME`** (luminosité, plafonnement CPU, et en Éco extrême cœurs coupés, GPU au minimum et Wi-Fi coupé), avec indicateurs sur les écrans DEV et Chat.
+- **GPU matériel PowerVR Rogue GE8320 :** pilote noyau `pvrsrvkm` (`Rogue DDK 1.13`) actif sur `/dev/dri/renderD128` (DVFS `400 / 500 / 680 MHz`), bibliothèques userspace GPU extraites en lecture seule dans `/opt/a12-gpu/` et couche HAL **Vulkan 1.1.131 Compute** initialisée sous Gentoo ARM64 — socle système prêt pour l'accélération hybride CPU + GPU.
 - **Moteur IA associé :** [`shaula-engine`](https://github.com/WICT117/shaula-engine).
 
-## Nouveautés de la `v0.4.5` (28 décembre 2026)
+## Nouveautés de la `v0.4.6` (28 décembre 2026)
 
-- **Interface multilingue (6 langues) :**
-  - Français, Anglais, Espagnol, Allemand, Italien et Russe, sélectionnables via le nouveau bouton **`LANGUE`** dans Paramètres, avec changement à chaud sans redémarrage.
-  - **+86 glyphes × 9 polices** (cyrillique complet et accents européens) et claviers tactiles adaptés à chaque langue (`AZERTY`, `QWERTY`, `QWERTY+Ñ`, `QWERTZ`, `ЙЦУКЕН`).
-  - Adaptation automatique de la langue de Shaula et de ses messages spontanés.
-- **Échecs Stockfish 19 ARM64 & 4 adversaires illustrés :**
-  - Moteur officiel **Stockfish 19 ARM64** intégré.
-  - Nouvel écran **`ÉCHECS : ADVERSAIRE`** avec 4 portraits fanart peints à la main et des personnalités qui laissent deviner la difficulté : **Hana** — *Douceur innocente*, **Rei** — *Lucidité glaciale*, **Aurelia** — *Orgueil royal*, **Echidna** — *Avarice absolue*.
-  - Badge de l'adversaire affiché en partie ; noms et traits de caractère traduits dans les 6 langues.
-- **Mode Éco & Éco extrême dynamique (sur batterie) :**
-  - Sur batterie, le bouton `BYPASS` de Paramètres bascule automatiquement en **`ÉCO` | `ÉCO EXTRÊME`** et redevient `BYPASS` au branchement, avec restauration automatique via le service `a12-eco`.
-  - **Éco :** baisse de luminosité de **`-30 %`** par rapport au réglage actuel de l'utilisateur (plancher descendu à **`1 %`**, au curseur comme en Éco) et plafonnement des 8 cœurs aux paliers les plus proches entre clusters (**`1 484` / `1 491 MHz`** via MediaTek PPM).
-  - **Éco extrême** (activable uniquement depuis Paramètres) : coupure des 4 gros cœurs **`cpu0–3`**, `cpu4–7` plafonnés à **`948 MHz`**, **mode 1 seul cœur (`cpu4`) pendant la veille écran** (passage en 58 ms, réveil en 20 ms), GPU verrouillé à **`400 MHz`**, coupure automatique du Wi-Fi (`WIFI: ARRET (ECO)`), veille ramenée temporairement à 60 s, HUD DEV ralenti à 1 rafraîchissement toutes les 4 s et pause des messages spontanés de Shaula.
-  - **Indicateurs & raccourci :** badge `ECO` / `ECO+` à côté de la batterie sur l'écran DEV, et petite feuille dans l'icône de pile du Chat, cliquable sur batterie pour basculer Normal ↔ Éco (sans jamais activer l'Éco extrême).
-
-<table>
-  <tr>
-    <td align="center"><img src="assets/v0.4.5/chess-opponents.png" alt="Échecs — sélection de l'adversaire" width="200" /><br /><sub><b>Échecs — <code>ÉCHECS : ADVERSAIRE</code></b></sub></td>
-    <td align="center"><img src="assets/v0.4.5/settings-eco.png" alt="Paramètres — Éco et Éco extrême" width="200" /><br /><sub><b>Paramètres — <code>ÉCO</code> | <code>ÉCO EXTRÊME</code></b></sub></td>
-    <td align="center"><img src="assets/v0.4.5/chat-eco-leaf.png" alt="Chat Shaula — pile avec feuille Éco" width="200" /><br /><sub><b>Chat Shaula — feuille Éco dans la pile</b></sub></td>
-    <td align="center"><img src="assets/v0.4.5/dev-eco-badge.png" alt="Mode Dev — badge ECO" width="200" /><br /><sub><b>Mode Dev — badge <code>ECO</code></b></sub></td>
-  </tr>
-</table>
+- **Support GPU matériel PowerVR Rogue GE8320 (Vulkan 1.1.131 Compute)** sur Samsung Galaxy A12 (`SM-A125F` / MediaTek Helio P35 `mt6765`) :
+  - Activation et vérification du pilote noyau `pvrsrvkm` (`Rogue DDK 1.13`) sur `/dev/dri/renderD128`, avec gestion DVFS `400 / 500 / 680 MHz`.
+  - Extraction propre en lecture seule des **87** bibliothèques userspace GPU correspondantes (**66 Mo**, sans altérer les partitions système) dans `/opt/a12-gpu/`.
+  - Initialisation directe de la couche HAL Vulkan 1.1.131 Compute (`vulkan.mt6765.so`, support `shaderFloat16` et `shaderInt8`, 16 Ko de mémoire partagée, 512 invocations par workgroup) sous Gentoo ARM64 via le linker dynamique Android, avec vérification de cohérence numérique exacte face au CPU.
+  - Socle système prêt pour l'accélération hybride CPU + GPU.
 
 > Consulter l'historique complet et les captures archivées de toutes les versions : [**CHANGELOG.md**](CHANGELOG.md)
 

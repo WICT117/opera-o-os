@@ -4,6 +4,16 @@ Toutes les étapes publiques de la vitrine **Opera-O OS** sont conservées ici (
 
 ---
 
+## `v0.4.6` — 28 décembre 2026
+
+- **Support GPU matériel PowerVR Rogue GE8320 (Vulkan 1.1.131 Compute)** sur Samsung Galaxy A12 (`SM-A125F` / MediaTek Helio P35 `mt6765`) :
+  - Activation et vérification du pilote noyau `pvrsrvkm` (`Rogue DDK 1.13`) sur `/dev/dri/renderD128`, avec gestion DVFS `400 / 500 / 680 MHz`.
+  - Extraction propre en lecture seule des **87** bibliothèques userspace GPU correspondantes (**66 Mo**, sans altérer les partitions système) dans `/opt/a12-gpu/`.
+  - Initialisation directe de la couche HAL Vulkan 1.1.131 Compute (`vulkan.mt6765.so`, support `shaderFloat16` et `shaderInt8`, 16 Ko de mémoire partagée, 512 invocations par workgroup) sous Gentoo ARM64 via le linker dynamique Android, avec vérification de cohérence numérique exacte face au CPU.
+  - Socle système prêt pour l'accélération hybride CPU + GPU.
+
+---
+
 ## `v0.4.5` — 28 décembre 2026
 
 - **Interface multilingue (6 langues) :**
