@@ -4,6 +4,23 @@ Toutes les étapes publiques de la vitrine **Opera-O OS** sont conservées ici (
 
 ---
 
+## `v0.4.7` — 28 décembre 2026
+
+- **Jeu d'échecs (Stockfish 19 ARM64 local) :**
+  - **Clairvoyance (interrupteur ON/OFF) :** analyse en temps réel du dernier coup du joueur via un second processus Stockfish 19 dédié en arrière-plan (`~0,35–0,45 s` par coup à chaud, sans ralentir l'IA), livre d'ouvertures intégré (**343** positions) et formule de probabilité de gain façon Chess.com, avec **8 badges** dessinés sur la case d'arrivée : **Coup du livre**, **Brillant `!!`**, **Super coup `!`**, **Meilleur coup ★**, **Bon coup ✓**, **Imprécision `?!`**, **Erreur `?`** et **Gaffe `??`**. Le meilleur coup conseillé s'affiche en cas d'imprécision, d'erreur ou de gaffe, et les seuils sont resserrés en fin de partie et sur les mats forcés pour ne plus attribuer de « Meilleur coup » à tort.
+  - **Barre d'évaluation blanche et noire :** barre verticale en temps réel à gauche de l'échiquier avec affichage du score (`+2.4`, `-1.8`, `M2`…), orientée selon le camp joué et mutualisant le calcul avec Clairvoyance.
+  - **Portrait de l'adversaire en partie :** le libellé de difficulté en haut à droite est remplacé par le portrait encadré de l'adversaire (**Hana**, **Rei**, **Aurelia** ou **Echidna**).
+  - **Écran de paramètres rapides & jeu côté Noirs :** nouvel écran après le choix de difficulté permettant de choisir son camp (**Blancs** ou **Noirs**, avec un espace réservé pour de futurs réglages), traduit dans les 6 langues (`fr`, `en`, `es`, `de`, `it`, `ru`) ; support complet côté Noirs (échiquier et tactile retournés, ouverture automatique de Stockfish avec les Blancs, Clairvoyance et annulation adaptées).
+  - **Easter egg ultra-rare (`* But it refused.`) :** en mode **IMPOSSIBLE**, probabilité de **1 sur 5 000** sur échec et mat (avec une pièce à proximité) de déclencher une animation plein écran inspirée d'Undertale (cœur pixel rouge qui se fissure et se recolle avec vibrations), suivie d'un coup illégal « règles tordues » (pion qui capture en reculant, fou joué comme une tour, tour jouée comme un fou, cavalier décalé…) laissant un échiquier valide pour poursuivre la partie contre Stockfish 19.
+
+<table>
+  <tr>
+    <td align="center"><img src="assets/v0.4.7/echecs-clairvoyance.png" alt="Échecs — paramètres rapides, Clairvoyance et barre d'évaluation" width="420" /><br /><sub><b>Échecs — paramètres rapides (camp), <code>CLAIRVOYANCE</code>, barre d'évaluation et portrait de l'adversaire</b></sub></td>
+  </tr>
+</table>
+
+---
+
 ## `v0.4.6` — 28 décembre 2026
 
 - **Support GPU matériel PowerVR Rogue GE8320 (Vulkan 1.1.131 Compute)** sur Samsung Galaxy A12 (`SM-A125F` / MediaTek Helio P35 `mt6765`) :
